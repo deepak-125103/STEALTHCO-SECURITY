@@ -1,0 +1,353 @@
+@model ParaForces.Models.ContactModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- =========================
+        PAGE HERO
+========================= -->
+
+<section class="page-hero">
+
+   
+
+    <span class="label">
+        Get In Touch
+    </span>
+
+    <h1>
+        Contact
+        <span style="color:var(--gold)">
+            Gurinder Singh Dhillon
+        </span>
+    </h1>
+
+    <p>
+        For professional inquiries, public engagements,
+        leadership interactions, or official communication,
+        feel free to connect directly.
+    </p>
+
+</section>
+
+
+
+<!-- =========== CONTACT SECTION ============= -->
+
+<section class="section">
+
+    <div class="contact-grid">
+
+        <!-- LEFT INFO -->
+        <div class="fade-up">
+
+            <span class="label">
+                Reach Directly
+            </span>
+
+            <div class="section-divider"></div>
+
+            <h2 class="section-title"
+                style="margin-bottom:40px;">
+
+                Let's Connect
+
+            </h2>
+
+
+            <!-- ADDRESS -->
+            <div class="contact-detail">
+
+                <div class="contact-icon">
+
+                    @* <svg viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg> *@
+                    <img src="~/images/location.png" alt="Location" />
+
+                </div>
+
+                <div>
+
+                    <h4>Location</h4>
+
+                    <p>
+                        Patiala, Punjab <br>
+                        India
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHONE -->
+            <div class="contact-detail">
+
+                <div class="contact-icon">
+
+                    @* <svg viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.22 2 2 0 012 .04h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                    </svg> *@
+                    <img src="~/images/phone.png" alt="Phone" />
+
+                </div>
+
+                <div>
+
+                    <h4>Phone</h4>
+
+                    <p>
+                        +91 XXXXX XXXXX
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+            <div class="contact-detail">
+
+                <div class="contact-icon">
+
+                    @* <svg viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg> *@
+                                        <img src="~/images/mail.webp" alt="Email" />
+
+                </div>
+
+                <div>
+
+                    <h4>Email</h4>
+
+                    <p>
+                        contact@example.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPERIENCE -->
+            <div class="contact-detail"
+                 style="border-bottom:none;">
+
+                <div class="contact-icon">
+
+                    @* <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg> *@
+                    <img src="~/images/experience.png" alt="Alternate Text" />
+
+                </div>
+
+                <div>
+
+                    <h4>Professional Experience</h4>
+
+                    <p>
+                        34+ Years in Public Service,
+                        Intelligence & Law Enforcement
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form fade-up">
+
+            <p class="label"
+               style="margin-bottom:6px;">
+
+                Send a Message
+
+            </p>
+
+            <h3 style="font-size:1.7rem;
+                       margin-bottom:28px;">
+
+                Contact Form
+
+            </h3>
+
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert-success">
+                    ✓ @TempData["Success"]
+                </div>
+            }
+
+
+            <form asp-action="Contact"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- ROW -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label asp-for="Name">
+                            Full Name *
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Your full name" />
+
+                        <span asp-validation-for="Name"
+                              style="color:var(--red);
+                                     font-size:0.8rem;">
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label asp-for="Email">
+                            Email Address *
+                        </label>
+
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="your@email.com" />
+
+                        <span asp-validation-for="Email"
+                              style="color:var(--red);
+                                     font-size:0.8rem;">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROW -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label asp-for="Phone">
+                            Phone Number *
+                        </label>
+
+                        <input asp-for="Phone"
+                               class="form-control"
+                               placeholder="+91 XXXXX XXXXX" />
+
+                        <span asp-validation-for="Phone"
+                              style="color:var(--red);
+                                     font-size:0.8rem;">
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label asp-for="Company">
+                            Organization
+                        </label>
+
+                        <input asp-for="Company"
+                               class="form-control"
+                               placeholder="Organization / Company" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+                <div class="form-group">
+
+                    <label>
+                        Subject
+                    </label>
+
+                    <select asp-for="ServiceType"
+                            class="form-control">
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        <option>
+                            Public Engagement
+                        </option>
+
+                        <option>
+                            Leadership Interaction
+                        </option>
+
+                        <option>
+                            Media Inquiry
+                        </option>
+
+                        <option>
+                            Official Communication
+                        </option>
+
+                        <option>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div class="form-group">
+
+                    <label asp-for="Message">
+                        Message *
+                    </label>
+
+                    <textarea asp-for="Message"
+                              class="form-control"
+                              placeholder="Write your message here...">
+                    </textarea>
+
+                    <span asp-validation-for="Message"
+                          style="color:var(--red);
+                                 font-size:0.8rem;">
+                    </span>
+
+                </div>
+
+
+                <!-- BUTTON -->
+                <button type="submit"
+                        class="form-submit">
+
+                    Send Message →
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
